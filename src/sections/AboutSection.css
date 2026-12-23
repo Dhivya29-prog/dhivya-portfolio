@@ -1,0 +1,174 @@
+.about-section {
+  padding-block: 1rem var(--section-space);
+}
+
+.section-divider {
+  height: 1px;
+  background-color: var(--border-subtle);
+  margin-block: clamp(3rem, 5vw, 4.25rem);
+}
+
+/* 1. About Me */
+.about-me {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.about-me__intro {
+  position: sticky;
+  top: calc(var(--nav-height) + 2rem);
+}
+
+.about-me__narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.about-me__paragraph {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.about-me__paragraph:first-child {
+  color: var(--text-primary);
+  font-size: 1.0625rem;
+}
+
+/* 2. Education */
+.education-timeline {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.education-timeline__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.75rem;
+}
+
+.education-timeline__node {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  flex-shrink: 0;
+}
+
+.education-timeline__line {
+  width: 1px;
+  flex: 1;
+  margin-top: 0.5rem;
+  background: linear-gradient(to bottom, var(--accent-border), transparent);
+}
+
+.education-card {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  transition:
+    border-color var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.education-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent-border);
+}
+
+.education-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.education-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+}
+
+.education-card__cgpa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+
+.education-card__degree {
+  margin-top: 1.25rem;
+  font-size: clamp(1.1875rem, 2.2vw, 1.4375rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.education-card__institution {
+  margin-top: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* 3. Areas of Interest */
+.interests-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .interests-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .about-me {
+    grid-template-columns: 1fr;
+  }
+
+  .about-me__intro {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .interests-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .education-timeline__rail {
+    display: none;
+  }
+}
