@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { FileText, Menu, X } from 'lucide-react'
-import { NAV_LINKS } from '@/data/portfolioData'
+import { NAV_LINKS, RESUME_URL } from '@/data/portfolioData'
 import Button from '@/components/common/Button'
 import './Navbar.css'
 
@@ -68,13 +68,15 @@ function Navbar() {
 
         <div className="navbar__actions">
           <Button
-            href="#contact"
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             variant="ghost"
             size="sm"
             icon={FileText}
             iconPosition="left"
             className="navbar__resume-desktop"
-            title="Resume"
+            title="View Resume (PDF)"
           >
             Resume
           </Button>
@@ -114,7 +116,9 @@ function Navbar() {
           </ul>
 
           <Button
-            href="#contact"
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             variant="secondary"
             size="md"
             icon={FileText}

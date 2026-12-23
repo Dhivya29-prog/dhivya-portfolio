@@ -1,5 +1,7 @@
 import profilePhoto from '@/assets/dhivya-profile.jpeg'
 
+export const RESUME_URL = '/Dhivya_Resume.pdf'
+
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
